@@ -1,0 +1,7 @@
+node_modules
+dist
+dist-pack
+*.tsbuildinfo
+.env
+.env.*
+*.pem

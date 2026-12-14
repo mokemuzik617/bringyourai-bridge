@@ -1,0 +1,24 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run build
+      - run: npm run typecheck
+      - run: npm test
+      - name: Pack
+        run: node packages/bridge/scripts/pack.mjs
+      - name: Hash of the packed bridge
+        run: tar -xzOf packages/bridge/dist-pack/bringyourai-bridge.tgz package/bridge.mjs | sha256sum

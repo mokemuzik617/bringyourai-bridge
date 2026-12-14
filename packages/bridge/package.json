@@ -1,0 +1,29 @@
+{
+  "name": "bringyourai-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "bringyourai-bridge": "./dist/cli.js",
+    "byai": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b && node scripts/pack.mjs"
+  },
+  "dependencies": {
+    "@bringyourai/shared": "*",
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "ws": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.18.2"
+  },
+  "license": "Apache-2.0"
+}

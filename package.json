@@ -1,0 +1,24 @@
+{
+  "name": "bringyourai-bridge-workspace",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "workspaces": [
+    "packages/shared",
+    "packages/bridge"
+  ],
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "build": "npm run build -w packages/shared && npm run build -w packages/bridge",
+    "test": "vitest run",
+    "typecheck": "tsc -p packages/bridge/tsconfig.test.json"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.0",
+    "rolldown": "1.2.16"
+  }
+}
