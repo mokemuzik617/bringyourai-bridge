@@ -52,12 +52,16 @@ npm test
 node packages/bridge/scripts/pack.mjs   # writes packages/bridge/dist-pack/bringyourai-bridge.tgz
 ```
 
-To check the bridge you were given matches this source, compare `bridge.mjs` inside your tarball with the one you
-built from the matching release tag:
+To check the bridge you were given matches this source, compare every file inside your tarball (`bridge.mjs`,
+the `cli.mjs` launcher and `package.json`) with the ones you built from the matching release tag. The file lists must
+match too: anything extra in the tarball you were given means it is not this release.
 
 ```sh
-tar -xzOf bringyourai-bridge.tgz package/bridge.mjs | sha256sum
-tar -xzOf packages/bridge/dist-pack/bringyourai-bridge.tgz package/bridge.mjs | sha256sum
+tar -tzf bringyourai-bridge.tgz | sort
+tar -tzf packages/bridge/dist-pack/bringyourai-bridge.tgz | sort
+for f in package/bridge.mjs package/cli.mjs package/package.json; do
+  echo "$f $(tar -xzOf bringyourai-bridge.tgz "$f" | sha256sum) $(tar -xzOf packages/bridge/dist-pack/bringyourai-bridge.tgz "$f" | sha256sum)"
+done
 ```
 
 ## Layout
